@@ -52,7 +52,7 @@ IMRS aims to assist clinicians in processing unstructured medical records and re
 ## 2. Constraints
 
 | Constraint | Value / Status |
-|---|---|
+| --- | --- |
 | Data locality | Patient data, PDFs and sensitive embeddings remain inside the hospital network. |
 | Corpus | Approximately 5,000 internal PDFs. |
 | Concurrent workload | 100 concurrent connections in the Lab 1 scenario. |
@@ -113,7 +113,7 @@ HIS synchronization is an assumption that requires confirmation from hospital st
 ## 4. Solution Strategy
 
 | Concern | Strategy |
-|---|---|
+| --- | --- |
 | Data locality | Self-host Qdrant, embedding and LLM inference internally. |
 | RAG authorization | Server-side AccessPolicy, metadata pre-filter and final authorization check. |
 | Modifiability | Embedding/model adapters and versioned artifacts. |
@@ -130,7 +130,7 @@ HIS synchronization is an assumption that requires confirmation from hospital st
 ### 5.1 Container Responsibilities
 
 | Container | Responsibility |
-|---|---|
+| --- | --- |
 | Web App | Clinician-facing user interface. |
 | API Gateway | HTTPS entry point, routing and request handling. |
 | IMRS Backend | Authentication integration, AccessPolicy, RAG orchestration and business logic. |
@@ -402,7 +402,7 @@ Raw patient information should not be unnecessarily stored in logs.
 ## 9. Architecture Decisions
 
 | ADR | Decision | Status |
-|---|---|---|
+| --- | --- | --- |
 | ADR-0001 | Qdrant self-host | Proposed |
 | ADR-0002 | Server-side authorization and metadata pre-filter | Proposed |
 | ADR-0003 | Dynamic batching with bounded wait | Proposed |
@@ -417,7 +417,7 @@ These decisions are proposals consolidated from Labs 4–6 and are not formally 
 ## 10. Quality Requirements
 
 | ID | Quality Attribute | Scenario / Measure | Design Response | Evidence |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | ASR-PERF | Performance | 100 concurrent; TTFT p95 ≤1.5s; error/timeout ≤1% | Batching, bounded queue and streaming | 1.5s is an assumption; benchmark needed |
 | ASR-SEC | Security | Prevent PII leakage, injection impact and cross-patient access | AccessPolicy, pre-filter, final check and audit | Design proposal; security tests needed |
 | ASR-AVAIL | Availability | Primary LLM failure does not crash the application | Circuit breaker and fallback | Design proposal; failover test needed |
@@ -429,7 +429,7 @@ These decisions are proposals consolidated from Labs 4–6 and are not formally 
 ## 11. Risks & Technical Debt
 
 | Risk | Mitigation |
-|---|---|
+| --- | --- |
 | Stale authorization metadata | Fail-closed, metadata validation and negative tests |
 | Prompt injection in PDFs | Treat retrieved content as untrusted; tool allowlist |
 | GPU saturation / queue delay | Benchmark, bounded queue and admission control |
@@ -445,7 +445,7 @@ These decisions are proposals consolidated from Labs 4–6 and are not formally 
 ## 12. Glossary
 
 | Term | Meaning |
-|---|---|
+| --- | --- |
 | ASR | Architecture Significant Requirement / quality scenario |
 | ADR | Architecture Decision Record |
 | RAG | Retrieval-Augmented Generation |
@@ -464,7 +464,7 @@ These decisions are proposals consolidated from Labs 4–6 and are not formally 
 ## Traceability Matrix: ASR → ADR → Component → Diagram
 
 | Requirement | ADR / Strategy | Components | Diagram |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ASR-PERF | ADR-0003 | QueryOrchestrator, LLM Serving Gateway, BatchScheduler | RAG runtime; Lab 5 serving view |
 | ASR-SEC | ADR-0002 | AccessPolicy, VectorDBConnector, Qdrant, Audit | C4 Container; RAG runtime |
 | ASR-AVAIL | Circuit breaker / fallback strategy | LLM Serving Gateway, CircuitBreaker, FallbackWorker | Runtime failure handling |
