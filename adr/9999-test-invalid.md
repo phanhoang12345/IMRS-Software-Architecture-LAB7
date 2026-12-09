@@ -12,3 +12,7 @@ Proposed
 ## Decision
 
 Tạo ADR cố tình thiếu mục Consequences để kiểm tra workflow.
+
+## Consequences
+
+Workflow có thể phát hiện ADR thiếu mục bắt buộc. Sau khi bổ sung đầy đủ cấu trúc, tài liệu có thể vượt qua bước kiểm tra tự động.
