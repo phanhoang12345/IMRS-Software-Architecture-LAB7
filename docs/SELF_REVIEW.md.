@@ -1,0 +1,119 @@
+
+# IMRS – Architecture Self-Review
+
+**Course:** CMU-SE 403 – Software Architecture & Design  
+**Student:** Phan Thanh Hoàng  
+**MSSV:** 29219121356  
+**Review Type:** Self-Review  
+**Document Reviewed:** docs/SAD.md
+
+---
+
+## 1. Review Objective
+
+The purpose of this self-review is to evaluate the completeness, consistency, security, performance and reliability of the proposed Intelligent Medical Record System (IMRS) architecture.
+
+The review identifies potential weaknesses and recommends improvements before implementation and production deployment.
+
+## 2. Review Findings
+
+### Finding 1: Patient Data Authorization
+
+**Observation:**  
+The architecture uses server-side AccessPolicy, metadata pre-filtering and a final authorization check. However, authorization metadata may become outdated or inconsistent.
+
+**Risk:**  
+Unauthorized users may retrieve patient information if permission metadata is incorrect.
+
+**Recommendation:**  
+Implement fail-closed authorization, validate patient and tenant scopes, and perform negative authorization tests.
+
+**Priority:** High
+
+**Status:** Improvement required before production.
+
+### Finding 2: GPU Performance and Capacity
+
+**Observation:**  
+The proposed system uses one NVIDIA RTX 4090 GPU with 24GB VRAM to serve LLM inference.
+
+**Risk:**  
+High request volume may cause GPU saturation, increased queue time and degraded response latency.
+
+**Recommendation:**  
+Conduct load testing, monitor GPU memory and utilization, and configure bounded queues and dynamic batching.
+
+**Priority:** High
+
+**Status:** Benchmarking required.
+
+### Finding 3: LLM Failure Handling
+
+**Observation:**  
+The architecture proposes a circuit breaker with CLOSED, OPEN and HALF_OPEN states.
+
+**Risk:**  
+If fallback behavior is not properly implemented, users may experience failed or misleading responses when the primary LLM becomes unavailable.
+
+**Recommendation:**  
+Implement controlled fallback responses, expose degraded status and test recovery behavior.
+
+**Priority:** Medium
+
+**Status:** Implementation and failover testing required.
+
+### Finding 4: Prompt Injection and Agent Security
+
+**Observation:**  
+Medical PDFs and retrieved documents may contain untrusted instructions that could influence AI-generated responses or tool execution.
+
+**Risk:**  
+Prompt injection may cause unsafe tool usage or unauthorized data access.
+
+**Recommendation:**  
+Use ToolPolicyEnforcer, tool allowlists, restricted sandbox execution, network restrictions and physician approval for consequential write actions.
+
+**Priority:** High
+
+**Status:** Security testing required.
+
+### Finding 5: Monitoring and Auditability
+
+**Observation:**  
+The architecture identifies request IDs, model versions, prompt versions, source IDs, latency and error categories as monitoring metadata.
+
+**Risk:**  
+Insufficient monitoring may make it difficult to investigate failures, detect performance degradation or trace AI-generated responses.
+
+**Recommendation:**  
+Implement structured audit logging, monitoring dashboards, alert thresholds and model/prompt version tracking while minimizing sensitive patient information in logs.
+
+**Priority:** Medium
+
+**Status:** Monitoring design requires further specification.
+
+---
+
+## 3. Overall Assessment
+
+The proposed IMRS architecture provides a reasonable foundation for an internal hospital AI platform. It addresses important concerns involving patient-data confidentiality, RAG authorization, model reliability, agent safety and system observability.
+
+However, several assumptions still require validation through performance benchmarking, security testing, stakeholder review and implementation testing.
+
+The architecture should remain a proposal until the required validations and approvals are completed.
+
+## 4. Self-Review Conclusion
+
+This self-review identified five areas requiring attention:
+
+1. Patient-data authorization.
+2. GPU performance and capacity.
+3. LLM failure handling.
+4. Prompt injection and agent security.
+5. Monitoring and auditability.
+
+The findings will be used to guide future improvements to the SAD and related architecture documentation.
+
+**Review Type:** Self-Review  
+**Reviewer:** Document Author  
+**Peer Review:** Not performed.
