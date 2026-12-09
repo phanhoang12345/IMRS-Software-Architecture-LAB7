@@ -1,6 +1,6 @@
 # Software Architecture Document – IMRS
 
-**CMU-SE 403 | Phan Thanh Hoàng | MSSV 29219121356 | Status: Proposal consolidated from Labs 1–6**
+CMU-SE 403 | Phan Thanh Hoàng | MSSV 29219121356 | Status: Proposal consolidated from Labs 1–6
 
 ## Executive Summary
 
