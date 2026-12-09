@@ -1,5 +1,8 @@
+
 # LAB 3 – Runtime and Dynamic Behavior
+
 ## C&C View
+
 ```plantuml
 @startuml
 left to right direction
@@ -14,7 +17,9 @@ MQ --> Worker : AMQP consume
 Worker --> DB : SQL / PostgreSQL protocol
 @enduml
 ```
+
 ## Sequence Diagram
+
 ```plantuml
 @startuml
 autonumber
@@ -41,5 +46,13 @@ deactivate DB
 deactivate Worker
 @enduml
 ```
+
 ## Performance Analysis
-Synchronous REST can hold the request thread during STT inference. With an asynchronous queue, Gateway publishes the task, waits for broker acknowledgement and returns HTTP 202; the worker processes STT independently. This reduces upload response time and blocked request threads, but does not automatically reduce total transcription time. Monitor upload response time, queue latency, end-to-end time, queue depth and worker throughput.
+
+Synchronous REST can hold the request thread during STT inference.
+
+With an asynchronous queue, Gateway publishes the task, waits for broker acknowledgement and returns HTTP 202; the worker processes STT independently.
+
+This reduces upload response time and blocked request threads, but does not automatically reduce total transcription time.
+
+Monitor upload response time, queue latency, end-to-end time, queue depth and worker throughput.
