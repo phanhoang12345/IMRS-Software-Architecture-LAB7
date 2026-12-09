@@ -2,13 +2,21 @@
 
 CMU-SE 403 | Phan Thanh Hoàng | MSSV 29219121356 | Status: Proposal consolidated from Labs 1–6
 
+
 ## Executive Summary
 
-IMRS is an internal hospital system for medical-record upload, NER, STT and AI-assisted retrieval over internal treatment-protocol documents. The architecture keeps sensitive PDFs, embeddings, vector search and LLM inference inside the hospital network.
+The Intelligent Medical Record System (IMRS) is a proposed internal hospital platform designed to help clinicians process unstructured medical records and retrieve relevant knowledge from internal treatment protocols. It supports medical document upload, Named Entity Recognition (NER), Speech-to-Text (STT), and AI-assisted retrieval through Retrieval-Augmented Generation (RAG).
 
-RAG ingestion parses and chunks PDFs, applies PII handling, creates embeddings internally and stores vectors in self-hosted Qdrant. Query-time processing authenticates the user, applies server-side access policy and metadata pre-filtering, retrieves permitted passages and sends grounded context to an internal LLM. RabbitMQ separates audio upload acknowledgement from background STT.
+**Expected benefits:** IMRS aims to reduce manual effort in reviewing medical documents, improve access to internal clinical knowledge, and support more consistent information retrieval. It assists clinicians and does not replace professional medical judgment.
 
-One NVIDIA RTX 4090 24GB is the stated GPU constraint. Batching and fallback are proposed but require benchmark validation. The Lab 1 TTFT p95 target of 1.5 seconds is explicitly an assumption, not a measured production result. The design is a proposal, not evidence of deployment or security testing.
+**Proposed solution:** The system uses an on-premises architecture. Medical PDFs are parsed, chunked, processed for personally identifiable information (PII), embedded internally, and indexed in a self-hosted Qdrant vector store. At query time, authenticated users are subject to server-side authorization and metadata pre-filtering before permitted context is sent to an internal Large Language Model (LLM).
+
+**Main risks:** The primary risks include unauthorized access to patient records, sensitive data exposure, inaccurate AI-generated responses, and GPU capacity limitations. Proposed controls include patient- and tenant-scoped authorization, final permission checks, internal-only processing, audit logging, clinician oversight, and performance testing.
+
+**Budget and schedule:** The project has a maximum budget constraint of USD 15,000 and a four-month implementation period. It is designed around one NVIDIA RTX 4090 GPU with 24GB VRAM. Detailed cost allocation and milestone planning require confirmation during project planning.
+
+**Management decision:** IMRS remains an architecture proposal consolidated from Labs 1–6. Management approval, clinical review, security validation, and performance benchmarking are required before production deployment. The Lab 1 TTFT p95 target of 1.5 seconds is an assumption, not a measured production result.
+
 
 ## 1. Introduction & Goals
 
