@@ -1,6 +1,6 @@
 # IMRS – LAB 7
 
-**CMU-SE 403 | Phan Thanh Hoàng | MSSV 29219121356**
+CMU-SE 403 | Phan Thanh Hoàng | MSSV 29219121356
 
 ## Project Overview
 
